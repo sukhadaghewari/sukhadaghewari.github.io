@@ -57,13 +57,11 @@
        - Sage: links (with a soft fern underline), and the one filled box
          style used for the home button, the Download CV button and the
          active tab.
-       - Soft sage: the venue tags (WACV 2027, ...), a pale fill with dark
-         green text, so they mark the venue without jumping out.
        - Moss: subsection titles, dates and update labels, all in italic.
        - Fern: the rule under each section title, and link underlines.
        - Text: --ink for main text, --muted for everything secondary.
-       - Other tags are light: a faint border, a warm grey fill a shade
-         under the page, and grey text.
+       - Tags are light: a faint border on white, green text when you can
+         click them, grey when you can't (see TAG RULES).
        - Terracotta (from the sunset cliffs) only for the Accepted /
          To appear notes, link icons on hover and text selection.
        ------------------------------------------------------------------
@@ -80,6 +78,19 @@
                Note      Newsreader italic, moss    dates, update labels
          11.5  Tag       Figtree 400, muted         tags, footer
        Small text with generous line spacing and plenty of air between parts.
+       ------------------------------------------------------------------
+       TAG RULES
+       Facts are words, things you click are boxes.
+       Under each paper is one row, the same for every paper:
+         left   the facts in Small text: Host Year in bold ink, then
+                · Workshop, then · Type only when it has no link
+                (· Poster). To appear / Accepted follow in italic.
+         right  identical boxes (Tag size, faint border, green text),
+                always in this order: Paper (or Tutorial, ...) · Code
+                and other links · Summary · BibTeX.
+       Use short names (TCCML Workshop, WiML Workshop) so the row fits on
+       one line. On phones the boxes go under the facts.
+       No filled tags. The sidebar topics use the same box in grey.
        ------------------------------------------------------------------ */
     :root{
       --sage-900:#2C4430; /* 9.9  link hover */
@@ -88,7 +99,6 @@
       --paper:#F8F7F2; --ink:#232622; --muted:#676B64; --line:#E5E1D9;
       --link:var(--sage-700); --link-hover:var(--sage-900); --link-line:var(--sage-300);
       --venue:var(--sage-700); --venue-text:var(--paper);
-      --tag-venue:#D3E2D5; --tag-venue-text:#2C4430; /* 7.9 */
       --warm:#A9502F; /* 5.0 */ --warm-soft:rgba(169,80,47,.15);
       --card:#FCFBF8; --card-line:#E2DED5; --chip:#FFFFFF; /* tag fill, white on the cream page */
       --forest:#1E3823; /* 11.9 name and section titles */
@@ -109,7 +119,6 @@
       --paper:#20231F; --ink:#EFEEE7; /* 13.7 */ --muted:#B4B9AB; /* 7.9 */ --line:#41473D;
       --link:var(--sage-200); --link-hover:var(--sage-100); --link-line:var(--sage-600);
       --venue:#4C6E52; --venue-text:#F0F6F0; /* 5.6 */
-      --tag-venue:#384A3B; --tag-venue-text:#DCECDE; /* 7.7 */
       --warm:#E0A386; /* 7.4 */ --warm-soft:rgba(224,163,134,.24);
       --card:#292E27; --card-line:#41473D; --chip:transparent; /* dark: tags are outlines only */
       --forest:#EFEEE7; /* 13.7 cream, same as the text */ --moss:#AECAB1; /* 9.2 */
@@ -220,11 +229,16 @@
     .p-title,.bib-title,.what b,.edu-card .degree{font:500 var(--fs-title)/1.35 var(--serif);font-variation-settings:"opsz" 18;color:var(--ink)}
     .p-authors{font-size:var(--fs-small);color:var(--muted);line-height:1.65}
     .p-authors strong{font-weight:600;color:var(--ink)}
-    /* Small, subtle tags under each paper */
-    .p-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-    /* Tags and chips: light by default; the venue tag is filled (see the colour rules) */
-    .topics li,.p-tags > *{font-size:var(--fs-tag);line-height:1.6;padding:0 8px;border:1px solid var(--line);border-radius:5px;background:var(--chip);color:var(--muted)}
-    .p-tags .venue{background:var(--tag-venue);border-color:var(--tag-venue);color:var(--tag-venue-text);font-weight:600}
+    /* The row under each paper (see TAG RULES): facts as words on the left,
+       the boxes you can click pushed to the right */
+    .p-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:6px}
+    .p-facts{font-size:var(--fs-small);color:var(--muted);line-height:1.6}
+    .p-facts b{font-weight:600;color:var(--ink)}
+    .p-facts .sep{margin:0 7px;color:var(--fern)}
+    .p-facts .status{margin-left:10px;font-style:italic;color:var(--warm)}
+    .p-tags{display:flex;flex-wrap:wrap;gap:5px;margin-left:auto}
+    /* Every tag is the same light box */
+    .topics li,.p-tags > *{font-size:var(--fs-tag);line-height:1.6;padding:0 7px;border:1px solid var(--line);border-radius:5px;background:var(--chip);color:var(--muted)}
     /* Tags you can click (a link, Summary, BibTeX) are green */
     .p-tags a,.p-tags button{color:var(--link);text-decoration:none;font-family:inherit;cursor:pointer}
     .p-tags a:hover,.p-tags button:hover{color:var(--link-hover);border-color:var(--link-line)}
@@ -241,7 +255,6 @@
     .bib-code{margin:0;padding:16px 20px;max-height:50vh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:400 var(--fs-tag)/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink)}
     .bib-copy{display:flex;justify-content:center;align-items:center;gap:8px;width:calc(100% - 40px);margin:0 20px 20px;padding:7px 13px;border-radius:5px;background:var(--venue);border:1px solid var(--venue);color:var(--venue-text);font:600 var(--fs-small)/1.4 var(--sans);cursor:pointer}
     .bib-copy:hover{filter:brightness(1.08)}
-    .p-tags .status{font-style:italic;background:none;border-color:transparent;color:var(--warm);padding-left:2px}
     .p-note{font-size:var(--fs-small);color:var(--muted);line-height:1.5}
     /* A short summary under each paper. With scripts on, it starts closed and
        the Summary tag (or a click anywhere on the row) opens it. */
@@ -364,6 +377,8 @@
       .side-links{display:flex;flex-wrap:wrap;gap:8px 14px}
       .side-links a,.side-links button{gap:6px}
       .side-links .long{display:none}
+      /* Phones: a paper's boxes always go under its facts, on the left */
+      .p-tags{margin-left:0;flex-basis:100%}
       /* Phones: the date goes under the entry */
       .rows li{grid-template-columns:1fr;gap:2px}
       .rows .when{grid-column:1;grid-row:2;text-align:left}

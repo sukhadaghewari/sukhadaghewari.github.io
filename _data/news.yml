@@ -1,6 +1,6 @@
 # ---------------------------------------------------------------
 # UPDATES
-# Short announcements. The home page shows the newest 4 under Updates,
+# Short announcements. The home page shows the newest 3 under Updates,
 # and the Updates page (/updates/) shows all of them. Add one when something is worth announcing,
 # like a paper accepted, a win or a new role. It doesn't have to be
 # complete, since your full record lives in _data/cv.yml.
@@ -29,12 +29,12 @@
 - date: "2026-11"
   kind: Paper
   text: >-
-    “Can Multimodal LLMs Predict Rapid Intensification? A Leakage-Controlled Zero-Shot Benchmark for Tropical Cyclones” was accepted as a paper at the GeoCV Workshop at WACV 2027.
+    “Can Multimodal LLMs Predict Rapid Intensification? A Leakage-Controlled Zero-Shot Benchmark for Tropical Cyclones” was accepted as a paper at the GeoCV Workshop at WACV 2027. [*arXiv*](https://arxiv.org/abs/2612.08120){:target="_blank" rel="noopener"}
 
 - date: "2026-10"
   kind: Tutorial
   text: >-
-    “Tropical Cyclone Rapid Intensification (RI) Prediction using Machine Learning” was accepted as a tutorial at the Tackling Climate Change with Machine Learning (TCCML) Workshop at NeurIPS 2026.
+    “Tropical Cyclone Rapid Intensification (RI) Prediction using Machine Learning” was accepted as a tutorial at the Tackling Climate Change with Machine Learning (TCCML) Workshop at NeurIPS 2026. [*Tutorial*](https://www.climatechange.ai/tutorials?search=id%3Atropical-cyclone){:target="_blank" rel="noopener"}
 
 - date: "2026-09"
   kind: Poster

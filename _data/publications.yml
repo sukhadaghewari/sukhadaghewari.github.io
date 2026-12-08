@@ -9,17 +9,19 @@
 #              (your own name is made bold)
 #   venue:     the full name of the workshop or conference, e.g.
 #              "Tackling Climate Change with Machine Learning (TCCML) Workshop"
-#   short:     a short name for its tag, e.g. "TCCML Workshop".
+#   short:     a short name for the row under the paper, e.g. "TCCML Workshop".
 #              Leave it out when the venue is already short.
 #   host:      only for a workshop: the conference it is part of, e.g. "WACV"
 #   year:      the year of the conference
 #   type:      Paper if you leave it out. Otherwise Tutorial, Poster, ...
 #
-# Each paper gets one row of small tags, always in this order:
-#   [Host Year]  [Workshop]  [Type]  [Code] ...
-#   WACV 2027  GeoCV Workshop  Paper
-#   APWG eCrime 2021  Paper
-# (For a conference paper with no host, the first tag is the venue and year.)
+# Each paper gets one row: the facts as words on the left, and boxes for
+# what you can click on the right.
+#   WACV 2027 · GeoCV Workshop  To appear     [Paper] [Code] [Summary] [BibTeX]
+#   APWG eCrime 2021                          [Paper] [Summary] [BibTeX]
+#   NeurIPS 2026 · WiML Workshop · Poster  Accepted
+# (With no host, the venue and year come first. The type is a word only
+# when it has no url, like the poster above.)
 #
 # Optional:
 #   url:       where to read it. The type tag (Paper, Tutorial, ...)
@@ -43,7 +45,24 @@
   venue: "GeoCV Workshop"
   host: "WACV"
   year: 2027
+  url: "https://arxiv.org/abs/2612.08120"
+  links:
+    - name: Code
+      url: "https://github.com/sukhadaghewari/tropicalcyclone-ri-bench"
+    - name: Data
+      url: "https://zenodo.org/records/24463276"
   note: "Accepted, to appear"
+  cite: true
+  bibtex: |
+    @misc{ghewari2026multimodalllmspredictrapid,
+      title={Can Multimodal LLMs Predict Rapid Intensification? A Leakage-Controlled Zero-Shot Benchmark for Tropical Cyclones},
+      author={Sukhada Ghewari and Harshal Tupsamudre},
+      year={2026},
+      eprint={2612.08120},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+      url={https://arxiv.org/abs/2612.08120},
+    }
   summary: >-
     A leakage-controlled, zero-shot benchmark asking whether multimodal LLMs
     can predict rapid intensification (a 30+ kt rise in winds within 24 h). Six
@@ -55,9 +74,19 @@
   authors: [Sukhada Ghewari, Adway Mitra]
   type: Tutorial
   venue: "Tackling Climate Change with Machine Learning Workshop"
+  short: "TCCML Workshop"
   host: "NeurIPS"
   year: 2026
-  note: "Accepted, to appear"
+  url: "https://www.climatechange.ai/tutorials?search=id%3Atropical-cyclone"
+  cite: true
+  bibtex: |
+    @inproceedings{ghewari2026tropical,
+      title={Tropical Cyclone Rapid Intensification (RI) Prediction using Machine Learning},
+      author={Ghewari, Sukhada and Mitra, Adway},
+      booktitle={NeurIPS 2026 Workshop on Tackling Climate Change with Machine Learning},
+      url={https://www.climatechange.ai/papers/neurips2026/142},
+      year={2026}
+    }
   summary: >-
     A hands-on notebook that teaches rapid intensification prediction end to
     end, with IBTrACS storm tracks, ERA5 reanalysis and satellite imagery. Its
