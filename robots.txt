@@ -1,0 +1,11 @@
+---
+layout: null
+permalink: /robots.txt
+sitemap: false
+---
+# Everyone is welcome here, search engines and AI crawlers alike.
+# A plain-text summary of this site for AI tools is at {{ '/llms.txt' | absolute_url }}
+User-agent: *
+Allow: /
+
+Sitemap: {{ '/sitemap.xml' | absolute_url }}

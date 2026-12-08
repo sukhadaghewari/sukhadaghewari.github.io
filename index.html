@@ -44,7 +44,7 @@ permalink: /
       {%- for p in items %}
       {%- assign sum_id = p.title | slugify | truncate: 40, "" | prepend: "sum-" %}
       <li{% if p.summary %} class="has-sum"{% endif %}>
-        <span class="p-title">{{ p.title }}</span>
+        <h4 class="p-title">{{ p.title }}</h4>
         <span class="p-authors">{% for a in p.authors %}{% if a == site.title %}<strong>{{ a }}</strong>{% else %}{{ a }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}</span>
         {%- comment -%} "Accepted" notes become a small tag; other notes stay as a line. {%- endcomment -%}
         {%- assign status = nil %}{% assign note = p.note %}

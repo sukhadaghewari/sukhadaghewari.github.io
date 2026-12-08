@@ -1,0 +1,22 @@
+# After each publish, tells Bing (which also feeds ChatGPT search and
+# Copilot) and the other IndexNow search engines that the site changed, so
+# they re-read it within minutes instead of days. The key file 2230801e193f98745ef718eb48374423.txt
+# at the top of the site proves the site is yours; keep it.
+# Google doesn't use IndexNow. For Google, use "Request indexing" in
+# Search Console.
+name: Ping search engines
+on:
+  page_build:
+  workflow_dispatch:
+jobs:
+  indexnow:
+    if: github.event_name == 'workflow_dispatch' || github.event.build.status == 'built'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send the site's main pages to IndexNow
+        run: |
+          site="https://sukhadaghewari.github.io"
+          key="2230801e193f98745ef718eb48374423"
+          curl -sS --fail-with-body -X POST "https://api.indexnow.org/indexnow" \
+            -H "Content-Type: application/json; charset=utf-8" \
+            -d "{\"host\":\"sukhadaghewari.github.io\",\"key\":\"$key\",\"keyLocation\":\"$site/$key.txt\",\"urlList\":[\"$site/\",\"$site/updates/\",\"$site/llms.txt\",\"$site/assets/cv.pdf\"]}"

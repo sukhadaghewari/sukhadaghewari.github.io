@@ -1,0 +1,26 @@
+---
+layout: null
+permalink: /sitemap.xml
+sitemap: false
+---
+<?xml version="1.0" encoding="UTF-8"?>
+{%- comment -%}
+  Every page worth finding, with the date it last changed. Pages marked
+  "sitemap: false" stay out, and so does Writing until it has a post.
+{%- endcomment %}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- for p in site.pages %}
+{%- assign tail = p.url | slice: -1, 1 %}
+{%- if p.sitemap == false %}{% continue %}{% endif %}
+{%- unless tail == "/" or p.url contains ".html" %}{% continue %}{% endunless %}
+{%- if p.rail == "blog" and site.posts.size == 0 %}{% continue %}{% endif %}
+  <url><loc>{{ p.url | absolute_url }}</loc><lastmod>{{ site.time | date_to_xmlschema }}</lastmod></url>
+{%- endfor %}
+{%- for post in site.posts %}
+  <url><loc>{{ post.url | absolute_url }}</loc><lastmod>{{ post.last_modified_at | default: post.date | date_to_xmlschema }}</lastmod></url>
+{%- endfor %}
+{%- assign cv = site.static_files | where: "path", site.cv_pdf | first %}
+{%- if cv %}
+  <url><loc>{{ site.cv_pdf | absolute_url }}</loc><lastmod>{{ cv.modified_time | date_to_xmlschema }}</lastmod></url>
+{%- endif %}
+</urlset>

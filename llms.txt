@@ -1,0 +1,66 @@
+---
+layout: null
+permalink: /llms.txt
+sitemap: false
+---
+{%- comment -%}
+  A plain-text summary of you and your work for AI tools (llms.txt, see
+  llmstxt.org). Written from _config.yml and the _data files, so there is
+  nothing to edit here.
+{%- endcomment -%}
+{%- assign home = '/' | absolute_url -%}
+{%- assign exp = site.data.cv | where: "section", "Experience" | first -%}
+{%- assign edu = site.data.cv | where: "section", "Education" | first -%}
+{%- assign awards = site.data.cv | where: "section", "Awards" | first -%}
+{%- assign news = site.data.news | reverse | sort: "date" | reverse -%}
+{%- capture link_attrs %}{:target="_blank" rel="noopener"}{% endcapture -%}
+# {{ site.title }}
+
+> {{ site.tagline }}. {{ site.description | strip_newlines | strip }}
+
+{% if exp %}{% assign now = exp.entries.first %}Currently {{ now.title }}, {{ now.org }}{% if now.area %} ({{ now.area }}){% endif %}, {{ now.dates }}.{% endif %}{% if edu %} Holds {% for e in edu.entries %}{% if forloop.first %}an{% else %}a{% endif %} {{ e.title }} from {{ e.org }} ({{ e.dates | slice: -4, 4 }}){% unless forloop.last %} and {% endunless %}{% endfor %}.{% endif %}
+
+Home page {{ home }}. CV {{ site.cv_pdf | absolute_url }}. Email {{ site.email }}.
+
+## Research
+{% for p in site.data.publications %}
+{%- capture where %}{% if p.host %}{{ p.venue }}, {{ p.host }} {{ p.year }}{% else %}{{ p.venue }} {{ p.year }}{% endif %}{% endcapture %}
+{%- assign status = nil %}{% if p.note contains "to appear" %}{% assign status = "to appear" %}{% elsif p.note == "Accepted" %}{% assign status = "accepted" %}{% endif %}
+- [{{ p.title }}]({{ p.url | default: home }}): {{ p.type | default: "Paper" }} by {{ p.authors | join: ", " }}. {{ where | strip }}{% if status %}, {{ status }}{% endif %}.{% for l in p.links %} {{ l.name }} {{ l.url }}.{% endfor %}{% if p.summary %} {{ p.summary | strip_newlines }}{% endif %}{% if p.note and status == nil %} {{ p.note }}{% endif %}
+{%- endfor %}
+{%- if exp %}
+
+## Experience
+{% for e in exp.entries %}
+- {{ e.title }}, {{ e.org }}{% if e.area %} ({{ e.area }}){% endif %}, {{ e.dates }}.
+{%- endfor %}
+{%- endif %}
+{%- if edu %}
+
+## Education
+{% for e in edu.entries %}
+- {{ e.title }}, {{ e.org }}, {{ e.dates }}.{% if e.text %} {{ e.text }}.{% endif %}
+{%- endfor %}
+{%- endif %}
+{%- if awards %}
+
+## Awards
+{% for e in awards.entries %}
+- {{ e.title }}{% if e.org %}, {{ e.org }}{% endif %}, {{ e.dates }}.{% if e.text %} {{ e.text | strip_newlines | remove: link_attrs | strip }}{% endif %}
+{%- endfor %}
+{%- endif %}
+
+## Profiles
+{% for l in site.links %}
+- [{{ l.name }}]({{ l.url }})
+{%- endfor %}
+
+## Updates
+{% for e in news limit: 6 %}
+- {% if e.date.size > 4 %}{{ e.date | append: "-01" | date: "%B %Y" }}{% else %}{{ e.date }}{% endif %}. {{ e.text | strip_newlines | remove: link_attrs | strip }}
+{%- endfor %}
+
+## Optional
+
+- [All updates]({{ '/updates/' | absolute_url }})
+- [CV (PDF)]({{ site.cv_pdf | absolute_url }})

@@ -17,8 +17,18 @@
   <meta name="format-detection" content="email=no">
   <title>{% if page.title %}{{ page.title }} · {{ site.title }}{% else %}{{ site.title }} · {{ site.tagline }}{% endif %}</title>
   <meta name="description" content="{{ site.description | strip_newlines | escape }}">
+  <meta name="author" content="{{ site.title | escape }}">
+  {%- comment -%} Lets search engines and AI answers quote any length of text and show the large photo {%- endcomment %}
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
   <link rel="canonical" href="{{ page.url | absolute_url }}">
+  {%- assign name_parts = site.title | split: " " %}
+  {%- if page.url == "/" %}
+  <meta property="og:type" content="profile">
+  <meta property="profile:first_name" content="{{ name_parts.first | escape }}">
+  <meta property="profile:last_name" content="{{ name_parts.last | escape }}">
+  {%- else %}
   <meta property="og:type" content="website">
+  {%- endif %}
   <meta property="og:title" content="{{ site.title | escape }}">
   <meta property="og:description" content="{{ site.description | strip_newlines | escape }}">
   <meta property="og:url" content="{{ page.url | absolute_url }}">
@@ -27,12 +37,29 @@
   <meta name="twitter:card" content="summary">
   {%- endif %}
   {%- if page.url == "/" %}
-  {%- comment -%} Tells search engines who this site is about, so your name links up with your other profiles. {%- endcomment %}
+  {%- comment -%}
+    Tells search engines and AI tools who this site is about (linked to your
+    other profiles) and lists your papers with their venue, links, code and
+    data. Written from _config.yml, _data/cv.yml and _data/publications.yml.
+  {%- endcomment %}
+  {%- assign me = '/' | absolute_url | append: "#me" %}
+  {%- assign now = site.data.cv | where: "section", "Experience" | first %}
+  {%- assign edu = site.data.cv | where: "section", "Education" | first %}
+  {%- assign awards = site.data.cv | where: "section", "Awards" | first %}
   <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"Person","name":{{ site.title | jsonify }},"url":{{ '/' | absolute_url | jsonify }},{% if site.photo %}"image":{{ site.photo | absolute_url | jsonify }},{% endif %}"description":{{ site.tagline | jsonify }},"knowsAbout":{{ site.topics | jsonify }},"sameAs":{{ site.links | map: "url" | jsonify }}}
+    {"@context":"https://schema.org","@graph":[
+    {"@type":"ProfilePage","@id":{{ '/' | absolute_url | jsonify }},"url":{{ '/' | absolute_url | jsonify }},"name":{{ site.title | append: " · " | append: site.tagline | jsonify }},"dateModified":{{ site.time | date_to_xmlschema | jsonify }},"mainEntity":{"@id":{{ me | jsonify }}}},
+    {"@type":"Person","@id":{{ me | jsonify }},"name":{{ site.title | jsonify }},"url":{{ '/' | absolute_url | jsonify }},{% if site.photo %}"image":{{ site.photo | absolute_url | jsonify }},{% endif %}"description":{{ site.tagline | jsonify }},{% if now %}"jobTitle":{{ now.entries.first.title | jsonify }},{% endif %}{% if site.email %}"email":{{ site.email | prepend: "mailto:" | jsonify }},{% endif %}"knowsAbout":{{ site.topics | jsonify }},{% if awards %}"award":{{ awards.entries | map: "title" | jsonify }},{% endif %}{% if edu %}"alumniOf":[{% for e in edu.entries %}{"@type":"CollegeOrUniversity","name":{{ e.org | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}],{% endif %}"sameAs":{{ site.links | map: "url" | jsonify }}}
+    {%- for p in site.data.publications %}
+    {%- capture event %}{{ p.venue }}{% if p.host %}, {{ p.host }}{% endif %} {{ p.year }}{% endcapture %}
+    ,{"@type":"ScholarlyArticle","name":{{ p.title | jsonify }},"genre":{{ p.type | default: "Paper" | jsonify }},"author":[{% for a in p.authors %}{% if a == site.title %}{"@id":{{ me | jsonify }}}{% else %}{"@type":"Person","name":{{ a | jsonify }}}{% endif %}{% unless forloop.last %},{% endunless %}{% endfor %}],"datePublished":{{ p.year | append: "" | jsonify }},"publication":{"@type":"PublicationEvent","name":{{ event | strip | jsonify }}}{% if p.url %},"url":{{ p.url | jsonify }}{% endif %}{% if p.summary %},"description":{{ p.summary | jsonify }}{% endif %}{% if p.links %},"isBasedOn":[{% for l in p.links %}{% if l.name == "Code" %}{"@type":"SoftwareSourceCode","codeRepository":{{ l.url | jsonify }},"url":{{ l.url | jsonify }}}{% elsif l.name == "Data" %}{"@type":"Dataset","url":{{ l.url | jsonify }}}{% else %}{"@type":"CreativeWork","name":{{ l.name | jsonify }},"url":{{ l.url | jsonify }}}{% endif %}{% unless forloop.last %},{% endunless %}{% endfor %}]{% endif %}}
+    {%- endfor %}
+    ]}
   </script>
   {%- endif %}
   <link rel="alternate" type="application/atom+xml" title="{{ site.title | escape }}" href="{{ '/feed.xml' | relative_url }}">
+  {%- comment -%} The same page as plain text for AI tools (llms.txt) {%- endcomment %}
+  <link rel="alternate" type="text/plain" title="{{ site.title | escape }}, summary for AI tools" href="{{ '/llms.txt' | relative_url }}">
   <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
   <script>
     (function () {
@@ -227,6 +254,7 @@
     .papers li:first-child{border-top:0;padding-top:0}
     /* The name of a thing (a paper, a role, a degree) is a title in Newsreader */
     .p-title,.bib-title,.what b,.edu-card .degree{font:500 var(--fs-title)/1.35 var(--serif);font-variation-settings:"opsz" 18;color:var(--ink)}
+    h4.p-title{margin:0}
     .p-authors{font-size:var(--fs-small);color:var(--muted);line-height:1.65}
     .p-authors strong{font-weight:600;color:var(--ink)}
     /* The row under each paper (see TAG RULES): facts as words on the left,
@@ -413,7 +441,7 @@
 {%- endif %}
 
 {%- comment -%} Links in the left column. These ones from _config.yml are left off. {%- endcomment -%}
-{%- assign hidden_links = "OpenReview|Bluesky|X|LinkedIn" | split: "|" %}
+{%- assign hidden_links = "OpenReview|ORCID|alphaXiv|Bluesky|X|LinkedIn" | split: "|" %}
 <div class="layout">
 <aside class="side">
   {%- if site.photo %}<span class="photo-wrap"><picture class="photo">{% if site.photo_webp %}<source type="image/webp" srcset="{{ site.photo_webp | relative_url }}">{% endif %}<img src="{{ site.photo | relative_url }}" alt="Photo of {{ site.title | escape }}" width="185" height="185"></picture></span>{% endif %}
